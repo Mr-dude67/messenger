@@ -285,4 +285,8 @@ html, body {
 		width: 270px;
 		top: 91vh;
 	}
+	
+	#message-box img {
+		max-width: 270px;
+	}	
 }
