@@ -36,16 +36,14 @@ html, body {
 .button {
 	
 	position: relative;
+	box-sizing: border-box;
 	
 	background-color: #F88379;
 	border: none;
 	color: white;
 	
-	width: 50px;
-	height: 50px;
-	
 	font-size: 16px;
-	border-radius: 100%;
+	border-radius: 50%;
 	outline: 2px solid red;
 	
 	transform: translate(-0%, -0%) scale(1);
@@ -53,7 +51,7 @@ html, body {
 	
 }
 
-.button:hover {
+.button:active {
 	
 	transform: translate(-0%, -0%) scale(1.05);
 	
@@ -72,6 +70,52 @@ html, body {
 	font-size: 20px;
 	border-radius: 25px;
 	border: 2px solid #F88379;
+	
+}
+
+.color-button-div {
+	
+	display: flex;
+	position: absolute;
+	
+	justify-content: center;
+	align-items: center;
+	gap: 20px;
+	
+	width: 250px;
+	height: 50px;
+	
+	left: 60%;
+	top: 15px;
+	
+	background-color: pink;
+	border-radius: 5px;
+	opacity: 50%;
+	
+}
+
+.rgb-button {
+	
+	width: 40px;
+	height: 40px;
+	
+	border-radius: 50%;
+	color: white;
+	font-size: 8px;
+	border: none;
+	
+	cursor: none;
+	
+	transform: translate(-0%, -0%) scale(1);
+	transition: transform 0.2s ease-in-out 0.1s;
+	
+}
+
+.rgb-button:active {
+	
+	transform: translate(-0%, -0%) scale(1.05);
+	
+	transition: transform 0.1s ease-in-out 0s;
 	
 }
 
@@ -95,15 +139,18 @@ html, body {
 
 #message-box {
 
+	display: block;
 	position: absolute;
 	width: 300px;
 	height: 400px;
 	
 	padding: 15px;
 	
-	white-space: pre-wrap;
+	white-space: pre-line;
 	text-align: left;
-	word-break: break-all;
+	overflow-wrap: break-word;
+	
+	overflow-y: auto;
 	
 	left: 50%;
 	top: 90px;
@@ -112,6 +159,13 @@ html, body {
 	border-radius: 25px;
 	
 	transform: translateX(-50%);
+	
+}
+
+#message-box img {
+	
+	max-width: 300px;
+	max-height: 300px;
 	
 }
 

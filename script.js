@@ -19,6 +19,7 @@ window.onmouseup = () => { cursor.style.width = '20px'; cursor.style.height = '2
 const service = new WebSocket("wss://free.blr2.piesocket.com/v3/1?api_key=yo3iC0MgCTn4bZJ7Tk7qaCZKni21BsEXjU86Xdf0&notify_self=");
 
 const messageBox = document.getElementById("message-box");
+
 const input = document.getElementById('input');
 
 const userName = document.getElementById("username");
@@ -29,13 +30,42 @@ userName.addEventListener('input', (event) => {
 	localStorage.setItem("username", userName.value)	
 });
 
+const userSpan = document.createElement("span");
+userSpan.textContent = userName.value;
+userSpan.style.color = localStorage.getItem("userSpanColor") ?? 'black';
+userName.style.color = localStorage.getItem("userSpanColor") ?? 'black';	
+
+// Colored Text
+
+function colorName(color) {
+	
+	userSpan.textContent = userName.value;
+	userSpan.style.color = color;
+	userName.style.color = color;
+	localStorage.setItem("userSpanColor", userSpan.style.color);
+	
+};
+
+const imageInput = document.getElementById("imageInput");
+
+imageInput.addEventListener('change', (event) => {
+	
+	const file = event.target.files[0];
+	
+	if (file) {
+		tempURL = URL.createObjectURL(file);
+		service.send(userSpan.outerHTML + ': ' + `<img src="${tempURL}"></img>`);
+	}
+});
+
 // Sending Text
 
 let msg_count = 0;
 
 function input_msg() {
+	userSpan.textContent = userName.value;
 	if (input.value.trim()) {
-		service.send(userName.value + ': ' + input.value);
+		service.send(userSpan.outerHTML + ': ' + input.value);
 	}
 	input.value = '';
 };
@@ -50,17 +80,7 @@ service.onopen = () => {
 
 
 service.onmessage = (msg) => {
-	msg_count++;
-	
-	if (msg_count > 16) {
-		messageBox.textContent = '';
-		messageBox.append(msg.data + '\n');
-		msg_count = 1;	
-	};
-	
-	if (msg_count < 17) {
-		messageBox.append(msg.data + '\n');
-	};
+	messageBox.insertAdjacentHTML('beforeend', msg.data + '\n');
 };
 
 

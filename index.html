@@ -13,12 +13,21 @@
 	
 	<input placeholder="Username" style="cursor: none; position: absolute; left: 50%; transform: translateX(-50%); width: 200px; height: 60px;" id="username"></input>
 	
+	<div class="color-button-div">
+		<button onclick="colorName('red')" class="rgb-button" style="background-color: red;">RED</button>
+		<button onclick="colorName('green')" class="rgb-button" style="background-color: green;">GREEN</button>
+		<button onclick="colorName('blue')" class="rgb-button" style="background-color: blue;">BLUE</button>
+		<button onclick="colorName('black')" class="rgb-button" style="background-color: black;">BLACK</button>
+	</div>
+	
 	<div id="message-box"></div>
 	
 	<div id="message-div">
 		<input id="input" placeholder="Enter message here"></input>
-		<button onclick="input_msg()" class="button">➡️</button>
+		<button onclick="input_msg()" class="button" style="width: 50px; height: 50px;">➡️</button>
 	</div>
+	
+	<input id="imageInput" type="file" accept="image/*" style="position: absolute; left: 60%; top: 76.5vh;"></input>
 	
 	<div id="emoji-box">
 		<p>Emojis:</p>
