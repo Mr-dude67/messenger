@@ -173,7 +173,7 @@ html, body {
 
 .fx-border {
 	
-	position: fixed;
+	position: absolute;
 	
 	width: 330px;
 	height: 430px;
