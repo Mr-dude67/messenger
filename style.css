@@ -171,6 +171,22 @@ html, body {
 	
 }
 
+.fx-border {
+	
+	position: fixed;
+	
+	width: 330px;
+	height: 430px;
+	
+	left: 50%;
+	top: 42vh;
+	
+	border-radius: 27.7px;
+	
+	transform: translate(-50%, -50%);
+	
+}
+
 .image-input-label {
 	
 	display: flex;
@@ -271,6 +287,11 @@ html, body {
 	#message-box {
 		height: 300px;
 		width: 270px;
+	}
+	
+	.fx-border {
+		height: 330px;
+		width: 300px;
 	}
 	
 	.color-button-div {

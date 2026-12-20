@@ -9,6 +9,8 @@
 </head>
 <body>
 	
+	<script type="module" src="https://cdn.jsdelivr.net/npm/pocketfx/dist/pocketfx.min.js"></script>
+	
 	<div id="cursor"></div>
 	
 	<input placeholder="Username" style="cursor: none; position: absolute; left: 50%; transform: translateX(-50%); width: 200px; height: 30px;" id="username"></input>
@@ -20,6 +22,7 @@
 		<button onclick="colorName('black')" class="rgb-button" style="background-color: black;">BLACK</button>
 	</div>
 	
+	<fx-border class="fx-border" style="--fx-border-from:#40c2ed;--fx-border-to:#85efff;--fx-border-speed:4s"></fx-border>
 	<div id="message-box"></div>
 	
 	<div id="message-div">
@@ -42,7 +45,7 @@
 		</button>
 		
 	</div>
-
+	
 	<script src="script.js" defer></script>
 </body>
 </html>
