@@ -48,21 +48,21 @@ function colorName(color) {
 
 const imageInput = document.getElementById("imageInput");
 
-imageInput.addEventListener('change', (event) => {
+imageInput.addEventListener('change', async (event) => {
 	
 	const file = event.target.files[0];
 	
-	if (file) {
-		const reader = new FileReader();
-		reader.onload = function(e) {
-			
-			const b64Image = e.target.result; // src
-			service.send(userSpan.outerHTML + ': ' + `<img src="${b64Image}"></img>`);
-			
-		};
+	if (file) { // downscallingoing cuz it was slow without
+		const img = await createImageBitmap(file);
+		const scale = Math.min(300 / img.width, 300 / img.height, 1);
 		
-		reader.readAsDataURL(file);
+		const canvas = document.createElement('canvas');
+		canvas.width = img.width * scale;
+		canvas.height = img.height * scale;
+		canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
 		
+		const b64Image = canvas.toDataURL('image/webp', 0.8);
+		service.send(userSpan.outerHTML + ': ' + `<img src="${b64Image}"></img>`);	
 	}
 });
 
