@@ -11,7 +11,7 @@
 	
 	<div id="cursor"></div>
 	
-	<input placeholder="Username" style="cursor: none; position: absolute; left: 50%; transform: translateX(-50%); width: 200px; height: 60px;" id="username"></input>
+	<input placeholder="Username" style="cursor: none; position: absolute; left: 50%; transform: translateX(-50%); width: 200px; height: 30px;" id="username"></input>
 	
 	<div class="color-button-div">
 		<button onclick="colorName('red')" class="rgb-button" style="background-color: red;">RED</button>
@@ -23,11 +23,12 @@
 	<div id="message-box"></div>
 	
 	<div id="message-div">
-		<input id="input" placeholder="Enter message here"></input>
-		<button onclick="input_msg()" class="button" style="width: 50px; height: 50px;">➡️</button>
+		<input id="input" placeholder="Enter message here" style="height: 20px; top: 5vh;"></input>
+		<button onclick="input_msg()" class="button" style="width: 50px; height: 50px; top: 4vh;">➡️</button>
 	</div>
 	
-	<input id="imageInput" type="file" accept="image/*" style="position: absolute; left: 60%; top: 76.5vh;"></input>
+	<input id="imageInput" type="file" accept="image/*" hidden></input>
+	<label for="imageInput" class="image-input-label">Choose a photo! It will be sent automatically</label>
 	
 	<div id="emoji-box">
 		<p>Emojis:</p>

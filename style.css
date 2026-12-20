@@ -85,12 +85,14 @@ html, body {
 	width: 250px;
 	height: 50px;
 	
-	left: 60%;
-	top: 15px;
+	left: 50%;
+	top: 6vh;
 	
 	background-color: pink;
 	border-radius: 5px;
 	opacity: 50%;
+	
+	transform: translateX(-50%);
 	
 }
 
@@ -153,12 +155,12 @@ html, body {
 	overflow-y: auto;
 	
 	left: 50%;
-	top: 90px;
+	top: 42vh;
 	
 	background-color: white;
 	border-radius: 25px;
 	
-	transform: translateX(-50%);
+	transform: translate(-50%, -50%);
 	
 }
 
@@ -166,6 +168,40 @@ html, body {
 	
 	max-width: 300px;
 	max-height: 300px;
+	
+}
+
+.image-input-label {
+	
+	display: flex;
+	position: absolute;
+	
+	width: 100px;
+	height: 70px;
+	
+	align-items: center;
+	
+	font-size: 10px;
+	color: white;
+	
+	background-color: red;
+	border-radius: 10px;
+	
+	left: 50%;
+	top: 71vh;
+	
+	cursor: none;
+	
+	transform: translate(-50%, 0%) scale(1);
+	transition: transform 0.2s ease-in-out 0.1s;
+
+}
+
+.image-input-label:active {
+	
+	transform: translate(-50%, -0%) scale(1.05);
+	
+	transition: transform 0.1s ease-in-out 0s;
 	
 }
 
@@ -230,5 +266,23 @@ html, body {
 @media (hover:none) {
 	#cursor {
 		display: none !important;
-	}	
+	}
+	
+	#message-box {
+		height: 300px;
+		width: 270px;
+	}
+	
+	.color-button-div {
+		top: 10vh;
+	}
+	
+	.image-input-label {
+		top: 70vh;
+	}
+	
+	#emoji-box {
+		width: 270px;
+		top: 91vh;
+	}
 }
