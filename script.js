@@ -53,8 +53,16 @@ imageInput.addEventListener('change', (event) => {
 	const file = event.target.files[0];
 	
 	if (file) {
-		tempURL = URL.createObjectURL(file);
-		service.send(userSpan.outerHTML + ': ' + `<img src="${tempURL}"></img>`);
+		const reader = new FileReader();
+		reader.onload = function(e) {
+			
+			const b64Image = e.target.result; // src
+			service.send(userSpan.outerHTML + ': ' + `<img src="${b64Image}"></img>`);
+			
+		};
+		
+		reader.readAsDataURL(file);
+		
 	}
 });
 
