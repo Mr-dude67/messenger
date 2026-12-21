@@ -66,16 +66,16 @@ imageInput.addEventListener('change', async (event) => {
 	}
 });
 
-// Sending Text
+// will work on video at some point
 
-let msg_count = 0;
+// Sending Text
 
 function input_msg() {
 	userSpan.textContent = userName.value;
-	if (input.value.trim()) {
-		service.send(userSpan.outerHTML + ': ' + input.value);
+	if (input.innerHTML.trim()) {
+		service.send(userSpan.outerHTML + ': ' + input.textContent);
 	}
-	input.value = '';
+	input.textContent = '';
 };
 
 
@@ -96,6 +96,7 @@ service.onmessage = (msg) => {
 
 input.addEventListener("keydown", (e) => {
 	if (event.key === "Enter") {
+		event.preventDefault();
 		input_msg()
 	}
 });
@@ -106,9 +107,9 @@ input.addEventListener("keydown", (e) => {
 const emojiBox = document.getElementById("emoji-box");
 
 function smileyInsert() {
-	input.value = input.value + '😀';
+	input.innerHTML = input.innerHTML + '😀';
 }
 
 function poopInsert() {
-	input.value = input.value + '💩';
+	input.innerHTML = input.innerHTML + '💩';
 }

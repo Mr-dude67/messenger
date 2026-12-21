@@ -126,14 +126,15 @@ html, body {
 	display: flex;
 	position: absolute;
 	
-	gap: 20px;
+	gap: 5px;
 	align-items: center;
+	justify-content: center;
 	
 	width: 300px;
-	height: 130px;
+	height: 50px;
 	
 	left: 50%;
-	top: 78vh;
+	top: 82.5vh;
 	
 	transform: translate(-50%, -50%);
 	
@@ -187,7 +188,7 @@ html, body {
 	
 }
 
-.image-input-label {
+#image-input-label {
 	
 	display: flex;
 	position: absolute;
@@ -204,7 +205,7 @@ html, body {
 	border-radius: 10px;
 	
 	left: 50%;
-	top: 71vh;
+	top: 70.7vh;
 	
 	cursor: none;
 	
@@ -218,6 +219,18 @@ html, body {
 	transform: translate(-50%, -0%) scale(1.05);
 	
 	transition: transform 0.1s ease-in-out 0s;
+	
+}
+
+#input {
+	
+	width: 250px;
+	height: 30px;
+	
+	background-color: white;
+	
+	overflow-x: hidden;
+	overflow-y: auto;
 	
 }
 
@@ -298,8 +311,8 @@ html, body {
 		top: 10vh;
 	}
 	
-	.image-input-label {
-		top: 70vh;
+	#image-input-label {
+		top: 68vh;
 	}
 	
 	#emoji-box {

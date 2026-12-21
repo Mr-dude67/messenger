@@ -26,12 +26,12 @@
 	<div id="message-box"></div>
 	
 	<div id="message-div">
-		<input id="input" placeholder="Enter message here" style="height: 20px; top: 5vh;"></input>
-		<button onclick="input_msg()" class="button" style="width: 50px; height: 50px; top: 4vh;">➡️</button>
+		<div contenteditable="true" id="input"></div>
+		<button onclick="input_msg()" class="button" style="height: 32px;">➡️</button>
 	</div>
 	
 	<input id="imageInput" type="file" accept="image/*" hidden></input>
-	<label for="imageInput" class="image-input-label">Choose a photo! It will be sent automatically</label>
+	<label for="imageInput" id="image-input-label">Choose a photo/gif! It will be sent automatically</label>
 	
 	<div id="emoji-box">
 		<p>Emojis:</p>
