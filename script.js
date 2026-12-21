@@ -1,22 +1,39 @@
 // cursor things
 
-const boody = document.querySelector('body');
-const cursor = document.getElementById('cursor');
+// const boody = document.querySelector('body');
+// const cursor = document.getElementById('cursor');
 
-document.addEventListener("mousemove", (e) => {
+// document.addEventListener("mousemove", (e) => {
 	
-	cursor.style.left = e.clientX + "px";
-	cursor.style.top = e.clientY + "px";
+	// cursor.style.left = e.clientX + "px";
+	// cursor.style.top = e.clientY + "px"; REMOVING ALL THIS FOR NOW AS IT BREAKS WITH SOME FEATURES
 	
-});
+// });
 
-window.onmousedown = () => { cursor.style.width = '25px'; cursor.style.height = '25px'; };
-window.onmouseup = () => { cursor.style.width = '20px'; cursor.style.height = '20px'; };
+// window.onmousedown = () => { cursor.style.width = '25px'; cursor.style.height = '25px'; };
+// window.onmouseup = () => { cursor.style.width = '20px'; cursor.style.height = '20px'; };
 
 
 // message system
 
-const service = new WebSocket("wss://free.blr2.piesocket.com/v3/1?api_key=yo3iC0MgCTn4bZJ7Tk7qaCZKni21BsEXjU86Xdf0&notify_self=");
+const ably = AblyPubSub.createClient({ 
+	key: "qUxuOw.5XnrzQ:zjwi0yiOSBse-Ry-3nVReXD6mBwM9nXeEWnNag55UI8",
+	clientId: "user-" + Math.random().toString(36).slice(2),
+	echoMessages: true
+});
+
+const channel = ably.channels.get("room-1");
+// just adding service so i dont have to change anything 
+const service = {
+	onmessage: null,
+	send: (msg) => channel.publish("msg", msg)
+};
+
+channel.subscribe("msg", (message) => {
+	if (service.onmessage) {
+		service.onmessage({ data: message.data });
+	}
+});
 
 const messageBox = document.getElementById("message-box");
 

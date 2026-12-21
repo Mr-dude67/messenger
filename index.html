@@ -11,9 +11,9 @@
 	
 	<script type="module" src="https://cdn.jsdelivr.net/npm/pocketfx/dist/pocketfx.min.js"></script>
 	
-	<div id="cursor"></div>
+	<!-- <div id="cursor"></div> not doing this for now --!>
 	
-	<input placeholder="Username" style="cursor: none; position: absolute; left: 50%; transform: translateX(-50%); width: 200px; height: 30px;" id="username"></input>
+	<input placeholder="Username" id="username"></input>
 	
 	<div class="color-button-div">
 		<button onclick="colorName('red')" class="rgb-button" style="background-color: red;">RED</button>
@@ -46,6 +46,7 @@
 		
 	</div>
 	
+	<script src="https://cdn.ably.com/lib/ably.min-3.js"></script>
 	<script src="script.js" defer></script>
 </body>
 </html>

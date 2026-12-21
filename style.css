@@ -1,7 +1,7 @@
 html, body { 
 
 	background-color: #ffece6;
-	cursor: none !important;
+	/* cursor: none !important; disabling for now */
 	font-family: "Comic Sans MS";
 	text-align: center;
 	
@@ -29,7 +29,7 @@ html, body {
 
 .button, a {
 	
-	cursor: none !important;
+	/* cursor: none !important; disabling for now */
 	
 }
 
@@ -61,7 +61,7 @@ html, body {
 
 #input {
 	
-	cursor: none;
+	/* cursor: none; disabling for now */
 	position: relative;
 	
 	width: 200px;
@@ -70,6 +70,20 @@ html, body {
 	font-size: 20px;
 	border-radius: 25px;
 	border: 2px solid #F88379;
+	
+}
+
+#username {
+	
+	/* disabling for now cursor: none; */
+	
+	position: absolute;
+	left: 50%;
+	
+	width: 200px;
+	height: 30px;
+	
+	transform: translateX(-50%);
 	
 }
 
@@ -106,7 +120,7 @@ html, body {
 	font-size: 8px;
 	border: none;
 	
-	cursor: none;
+	/* cursor: none; disabling for now */
 	
 	transform: translate(-0%, -0%) scale(1);
 	transition: transform 0.2s ease-in-out 0.1s;
@@ -172,6 +186,13 @@ html, body {
 	
 }
 
+#message-box iframe {
+	
+	max-width: 300px;
+	max-height: 300px;
+	
+}
+
 .fx-border {
 	
 	position: absolute;
@@ -207,7 +228,7 @@ html, body {
 	left: 50%;
 	top: 70.7vh;
 	
-	cursor: none;
+	/* cursor: none; disabled for now */
 	
 	transform: translate(-50%, 0%) scale(1);
 	transition: transform 0.2s ease-in-out 0.1s;
@@ -266,7 +287,7 @@ html, body {
 	height: 40px;
 	
 	border: none; 
-	cursor: none;
+	/* cursor: none; disabling for now */
 	
 }
 
@@ -293,9 +314,11 @@ html, body {
 }
 
 @media (hover:none) {
-	#cursor {
+	/*
+	#cursor { not using this for now
 		display: none !important;
 	}
+	*/
 	
 	#message-box {
 		height: 300px;
@@ -322,5 +345,9 @@ html, body {
 	
 	#message-box img {
 		max-width: 270px;
-	}	
+	}
+	
+	#message-box iframe {
+		max-width: 270px;
+	}
 }
