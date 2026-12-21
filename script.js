@@ -16,24 +16,23 @@
 
 // message system
 
-const ably = AblyPubSub.createClient({ 
-	key: "qUxuOw.5XnrzQ:zjwi0yiOSBse-Ry-3nVReXD6mBwM9nXeEWnNag55UI8",
-	clientId: "user-" + Math.random().toString(36).slice(2),
-	echoMessages: true
-});
+const client = supabase.createClient(
+	"https://bffpswbhxvwrujdsffhf.supabase.co/",
+	"sb_publishable_Q2QgS_jZudY0c4g8ANqWyQ_hGp7ijxa"
+); 
 
-const channel = ably.channels.get("room-1");
+const channel = client.channel("room-1", { config: { broadcast: { self: true } } });
 // just adding service so i dont have to change anything 
 const service = {
 	onmessage: null,
-	send: (msg) => channel.publish("msg", msg)
+	send: (msg) => channel.send({ type: "broadcast", event: "msg", payload: msg })
 };
 
-channel.subscribe("msg", (message) => {
+channel.on("broadcast", { event:"msg" }, (message) => {
 	if (service.onmessage) {
-		service.onmessage({ data: message.data });
+		service.onmessage({ data: message.payload });
 	}
-});
+}).subscribe();
 
 const messageBox = document.getElementById("message-box");
 
@@ -70,16 +69,25 @@ imageInput.addEventListener('change', async (event) => {
 	const file = event.target.files[0];
 	
 	if (file) { // downscallingoing cuz it was slow without
-		const img = await createImageBitmap(file);
-		const scale = Math.min(300 / img.width, 300 / img.height, 1);
+		if (!file.type === "image/gif") {
+			const img = await createImageBitmap(file);
+			const scale = Math.min(300 / img.width, 300 / img.height, 1);
 		
-		const canvas = document.createElement('canvas');
-		canvas.width = img.width * scale;
-		canvas.height = img.height * scale;
-		canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+			const canvas = document.createElement('canvas');
+			canvas.width = img.width * scale;
+			canvas.height = img.height * scale;
+			canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
 		
-		const b64Image = canvas.toDataURL('image/webp', 0.8);
-		service.send(userSpan.outerHTML + ': ' + `<img src="${b64Image}"></img>`);	
+			const b64Image = canvas.toDataURL('image/webp', 0.8);
+			service.send(userSpan.outerHTML + ': ' + `<img src="${b64Image}" />`);
+		} else {
+			const reader = new FileReader();
+			reader.onload = () => {
+				const b64Gif = reader.result
+				service.send(userSpan.outerHTML + ': ' + `<img src="${b64Gif}" />`);
+			};
+			reader.readAsDataURL(file)
+		}
 	}
 });
 
