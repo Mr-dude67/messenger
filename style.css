@@ -235,7 +235,7 @@ html, body {
 
 }
 
-.image-input-label:active {
+#image-input-label:active {
 	
 	transform: translate(-50%, -0%) scale(1.05);
 	
