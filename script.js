@@ -69,7 +69,7 @@ imageInput.addEventListener('change', async (event) => {
 	const file = event.target.files[0];
 	
 	if (file) { // downscallingoing cuz it was slow without
-		if (!file.type === "image/gif") {
+		if (file.type !== "image/gif") {
 			const img = await createImageBitmap(file);
 			const scale = Math.min(300 / img.width, 300 / img.height, 1);
 		
